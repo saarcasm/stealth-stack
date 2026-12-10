@@ -1,0 +1,43 @@
+name: StealthStack
+options:
+  bundleIdPrefix: com.stealthstack
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+packages:
+  StealthWidgetCore:
+    path: Packages/StealthWidgetCore
+
+targets:
+  StealthStackApp:
+    type: application
+    platform: iOS
+    sources:
+      - StealthStackApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stealthstack.app
+        INFOPLIST_FILE: StealthStackApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: StealthStackApp/StealthStackApp.entitlements
+        SWIFT_VERSION: "6.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - package: StealthWidgetCore
+      - target: StealthStackWidget
+        embed: true
+
+  StealthStackWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - StealthStackWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stealthstack.app.widget
+        INFOPLIST_FILE: StealthStackWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: StealthStackWidget/StealthStackWidget.entitlements
+        SWIFT_VERSION: "6.0"
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: StealthWidgetCore
